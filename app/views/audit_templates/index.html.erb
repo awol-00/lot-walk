@@ -1,0 +1,21 @@
+<div class="flex items-center justify-between mb-8">
+  <h1 class="text-2xl font-bold">Templates</h1>
+  <%= link_to "New Template", new_audit_template_path, class: "bg-white text-black px-4 py-2 rounded font-semibold text-sm hover:bg-neutral-200 min-h-[48px] flex items-center" %>
+</div>
+
+<div class="space-y-3">
+  <% @templates.each do |template| %>
+    <div class="border border-neutral-800 rounded-lg p-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-semibold"><%= template.name %></h2>
+        <p class="text-xs text-neutral-500 mt-1">
+          <%= template.active_questions.count %> of 8 questions active
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <%= link_to "Edit", edit_audit_template_path(template), class: "text-sm text-neutral-400 hover:text-white min-h-[48px] flex items-center px-3" %>
+        <%= link_to "Delete", audit_template_path(template), data: { turbo_method: :delete, turbo_confirm: "Delete this template?" }, class: "text-sm text-red-500 hover:text-red-400 min-h-[48px] flex items-center px-3" %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,39 @@
+<div data-controller="vin-search" data-vin-search-audit-id-value="<%= @audit.id %>">
+  <%# Progress bar %>
+  <div class="mb-6">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-sm text-neutral-400">Progress</span>
+      <span class="text-sm font-semibold"><%= @audit.audited_count %> / <%= @audit.gl_vehicles.count %></span>
+    </div>
+    <div class="bg-neutral-900 rounded-full h-3 overflow-hidden">
+      <div class="bg-emerald-500 h-full transition-all" style="width: <%= @audit.progress_percentage %>%"></div>
+    </div>
+  </div>
+
+  <%# VIN Search %>
+  <div class="mb-8">
+    <label class="block text-sm text-neutral-400 mb-3">Last 6 of VIN</label>
+    <input type="text"
+           data-vin-search-target="input"
+           data-action="input->vin-search#search"
+           class="w-full bg-neutral-900 border-2 border-neutral-600 rounded-lg px-6 py-5 text-3xl font-bold text-center text-white font-mono tracking-[0.3em] uppercase focus:outline-none focus:border-emerald-500 placeholder:text-neutral-700 placeholder:tracking-[0.3em]"
+           placeholder="______"
+           maxlength="17"
+           autocomplete="off"
+           autocorrect="off"
+           autocapitalize="characters"
+           spellcheck="false"
+           autofocus>
+  </div>
+
+  <%# Search Results %>
+  <div id="search-results">
+    <%= render partial: "audit_vehicles/empty" %>
+  </div>
+
+  <%# Quick links %>
+  <div class="mt-8 flex gap-3">
+    <%= link_to "View Report", report_audit_path(@audit), class: "text-sm text-neutral-500 hover:text-white" %>
+    <%= link_to "Back to Audit", @audit, class: "text-sm text-neutral-500 hover:text-white" %>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lot-audit",
+      "runtimeExecutable": "bin/dev",
+      "runtimeArgs": [],
+      "port": 3000,
+      "env": {
+        "PATH": "/opt/homebrew/opt/ruby/bin:/opt/homebrew/lib/ruby/gems/4.0.0/bin:/Users/alejandrowolniewitz/.local/share/gem/ruby/4.0.0/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<h1 class="text-2xl font-bold mb-8">New Audit</h1>
+
+<%= form_with model: @audit, url: audits_path, html: { multipart: true }, class: "space-y-6 max-w-lg" do |f| %>
+  <% if @audit.errors.any? %>
+    <div class="bg-red-900/50 border border-red-700 text-red-200 p-4 rounded text-sm">
+      <% @audit.errors.full_messages.each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div>
+    <label class="block text-sm text-neutral-400 mb-2">Audit Name</label>
+    <%= f.text_field :name, class: "w-full bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono focus:outline-none focus:border-white min-h-[48px]", placeholder: "March 2026 Physical Count", autofocus: true %>
+  </div>
+
+  <div>
+    <label class="block text-sm text-neutral-400 mb-2">Date</label>
+    <%= f.date_field :audit_date, class: "w-full bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono focus:outline-none focus:border-white min-h-[48px]" %>
+  </div>
+
+  <div>
+    <label class="block text-sm text-neutral-400 mb-2">Your Email</label>
+    <%= f.email_field :created_by, class: "w-full bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono focus:outline-none focus:border-white min-h-[48px]", placeholder: "manager@dealer.com" %>
+  </div>
+
+  <div>
+    <label class="block text-sm text-neutral-400 mb-2">Template</label>
+    <%= f.collection_select :audit_template_id, @templates, :id, :name, { prompt: "Select a template" }, class: "w-full bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono focus:outline-none focus:border-white min-h-[48px]" %>
+  </div>
+
+  <div>
+    <label class="block text-sm text-neutral-400 mb-2">Upload DMS Inventory CSV</label>
+    <input type="file" name="csv_file" accept=".csv" class="w-full bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono focus:outline-none focus:border-white file:bg-neutral-800 file:text-white file:border-0 file:rounded file:px-3 file:py-1 file:mr-3 file:cursor-pointer min-h-[48px]">
+    <p class="text-xs text-neutral-500 mt-2">CSV must contain a column with "VIN" in the header. All other columns are ignored.</p>
+  </div>
+
+  <div class="pt-4">
+    <%= f.submit "Create Audit", class: "w-full bg-white text-black font-semibold py-3 px-6 rounded cursor-pointer hover:bg-neutral-200 min-h-[48px]" %>
+  </div>
+<% end %>

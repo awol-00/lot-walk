@@ -1,0 +1,108 @@
+<div class="print:bg-white print:text-black">
+  <div class="flex items-center justify-between mb-8 print:mb-4">
+    <div>
+      <h1 class="text-2xl font-bold">Reconciliation Report</h1>
+      <p class="text-sm text-neutral-400 mt-1 print:text-gray-600">
+        <%= @audit.name %> &mdash; <%= @audit.audit_date.strftime("%B %d, %Y") %>
+      </p>
+    </div>
+    <div class="flex gap-3 print:hidden">
+      <button onclick="window.print()" class="border border-neutral-600 px-4 py-2 rounded text-sm hover:border-neutral-400 min-h-[48px]">Print</button>
+      <% if @audit.in_progress? %>
+        <%= link_to "Continue Walking", walk_audit_path(@audit), class: "bg-emerald-600 text-white px-4 py-2 rounded text-sm font-semibold min-h-[48px] flex items-center" %>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Summary %>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 print:grid-cols-4 print:gap-2 print:mb-6">
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center print:bg-gray-100 print:border-gray-300">
+      <p class="text-3xl font-bold print:text-2xl"><%= @audit.gl_vehicles.count %></p>
+      <p class="text-xs text-neutral-400 mt-1 print:text-gray-600">Total on GL</p>
+    </div>
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center print:bg-gray-100 print:border-gray-300">
+      <p class="text-3xl font-bold text-emerald-400 print:text-2xl print:text-green-700"><%= @found.count %></p>
+      <p class="text-xs text-neutral-400 mt-1 print:text-gray-600">Found</p>
+    </div>
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center print:bg-gray-100 print:border-gray-300">
+      <p class="text-3xl font-bold text-red-400 print:text-2xl print:text-red-700"><%= @not_found.count %></p>
+      <p class="text-xs text-neutral-400 mt-1 print:text-gray-600">Not Found</p>
+    </div>
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center print:bg-gray-100 print:border-gray-300">
+      <p class="text-3xl font-bold text-amber-400 print:text-2xl print:text-amber-700"><%= @not_on_gl.count %></p>
+      <p class="text-xs text-neutral-400 mt-1 print:text-gray-600">Not on GL</p>
+    </div>
+  </div>
+
+  <%# Section 1: Found on lot, NOT on GL %>
+  <% if @not_on_gl.any? %>
+    <div class="mb-10">
+      <h2 class="text-lg font-bold mb-4 text-amber-400 print:text-amber-700">Found on Lot — NOT on GL (<%= @not_on_gl.count %>)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-700 text-left text-neutral-400 print:border-gray-400 print:text-gray-600">
+              <th class="pb-2 pr-4">VIN</th>
+              <th class="pb-2 pr-4">Vehicle</th>
+              <th class="pb-2">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @not_on_gl.each do |v| %>
+              <tr class="border-b border-neutral-800 print:border-gray-200">
+                <td class="py-3 pr-4 font-mono text-xs"><%= v.vin %></td>
+                <td class="py-3 pr-4"><%= v.year_make_model_trim %></td>
+                <td class="py-3 text-neutral-400"><%= v.q8_notes %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Section 2: On GL, NOT found on lot %>
+  <% if @not_found.any? %>
+    <div class="mb-10">
+      <h2 class="text-lg font-bold mb-4 text-red-400 print:text-red-700">On GL — NOT Found on Lot (<%= @not_found.count %>)</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-neutral-700 text-left text-neutral-400 print:border-gray-400 print:text-gray-600">
+              <th class="pb-2 pr-4">VIN</th>
+              <th class="pb-2 pr-4">Vehicle</th>
+              <th class="pb-2 pr-4">Notes</th>
+              <th class="pb-2">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @not_found.each do |v| %>
+              <tr class="border-b border-neutral-800 print:border-gray-200" data-controller="reason-update" data-reason-update-url-value="<%= audit_audit_vehicle_path(@audit, v) %>">
+                <td class="py-3 pr-4 font-mono text-xs"><%= v.vin %></td>
+                <td class="py-3 pr-4"><%= v.year_make_model_trim %></td>
+                <td class="py-3 pr-4 text-neutral-400"><%= v.notes %></td>
+                <td class="py-3 print:hidden">
+                  <select data-action="change->reason-update#save" data-reason-update-target="select"
+                          class="bg-neutral-900 border border-neutral-700 rounded px-3 py-2 text-sm text-white min-h-[48px]">
+                    <option value="" <%= 'selected' if v.not_found_reason.blank? %>>—</option>
+                    <option value="service_loaner" <%= 'selected' if v.not_found_reason == 'service_loaner' %>>Service Loaner</option>
+                    <option value="repair_shop" <%= 'selected' if v.not_found_reason == 'repair_shop' %>>Repair Shop</option>
+                    <option value="out_on_demo" <%= 'selected' if v.not_found_reason == 'out_on_demo' %>>Out on Demo</option>
+                    <option value="unaccounted" <%= 'selected' if v.not_found_reason == 'unaccounted' %>>Unaccounted</option>
+                  </select>
+                </td>
+                <td class="py-3 hidden print:table-cell"><%= v.not_found_reason&.titleize %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  <% end %>
+
+  <% if @not_on_gl.empty? && @not_found.empty? %>
+    <div class="text-center py-16 text-neutral-500">
+      <p class="text-lg">All clear. Every GL vehicle was found on the lot.</p>
+    </div>
+  <% end %>
+</div>

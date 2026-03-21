@@ -1,0 +1,12 @@
+<div class="border border-amber-700 bg-amber-950/30 rounded-lg p-6 text-center">
+  <p class="text-lg font-bold text-amber-400 mb-2">Not on GL</p>
+  <p class="text-sm text-neutral-400 mb-4">No vehicle matching "<%= query %>" was found in the GL list.</p>
+
+  <%= form_with url: audit_audit_vehicles_path(audit), method: :post, class: "max-w-sm mx-auto" do %>
+    <label class="block text-sm text-neutral-400 mb-2">Enter full VIN to add as lot-only vehicle</label>
+    <div class="flex gap-2">
+      <input type="text" name="full_vin" class="flex-1 bg-neutral-900 border border-neutral-700 rounded px-4 py-3 text-white font-mono uppercase focus:outline-none focus:border-white min-h-[48px]" placeholder="Full 17-digit VIN" maxlength="17" autocapitalize="characters">
+      <button type="submit" class="bg-amber-600 text-white px-4 py-3 rounded font-semibold hover:bg-amber-500 min-h-[48px]">Add</button>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,21 @@
+<div class="space-y-3">
+  <% vehicles.each do |vehicle| %>
+    <%= link_to audit_audit_vehicle_path(audit, vehicle), class: "block border rounded-lg p-4 hover:border-neutral-400 transition #{vehicle.audited? ? 'border-emerald-800 bg-emerald-950/30' : 'border-neutral-700 bg-neutral-900'}" do %>
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-lg font-bold"><%= vehicle.year_make_model_trim.presence || "Decoding..." %></p>
+          <p class="text-xs text-neutral-400 font-mono mt-1"><%= vehicle.vin %></p>
+        </div>
+        <div class="text-right">
+          <% if vehicle.audited? %>
+            <span class="text-emerald-400 text-sm font-semibold">&#10003; Done</span>
+          <% elsif vehicle.source == "lot" %>
+            <span class="text-amber-400 text-sm font-semibold">Not on GL</span>
+          <% else %>
+            <span class="text-neutral-500 text-sm">Pending</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</div>

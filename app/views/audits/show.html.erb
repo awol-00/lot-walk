@@ -1,0 +1,51 @@
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h1 class="text-2xl font-bold"><%= @audit.name %></h1>
+    <p class="text-sm text-neutral-400 mt-1">
+      <%= @audit.audit_date.strftime("%B %d, %Y") %>
+      <span class="mx-2">&middot;</span>
+      <span class="<%= @audit.complete? ? 'text-emerald-400' : 'text-amber-400' %>"><%= @audit.status.titleize %></span>
+    </p>
+  </div>
+</div>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+  <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center">
+    <p class="text-3xl font-bold"><%= @audit.gl_vehicles.count %></p>
+    <p class="text-xs text-neutral-400 mt-1">On GL</p>
+  </div>
+  <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center">
+    <p class="text-3xl font-bold text-emerald-400"><%= @audit.found_vehicles.count %></p>
+    <p class="text-xs text-neutral-400 mt-1">Found</p>
+  </div>
+  <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center">
+    <p class="text-3xl font-bold text-red-400"><%= @audit.not_found_vehicles.count %></p>
+    <p class="text-xs text-neutral-400 mt-1">Not Found</p>
+  </div>
+  <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 text-center">
+    <p class="text-3xl font-bold text-amber-400"><%= @audit.not_on_gl_vehicles.count %></p>
+    <p class="text-xs text-neutral-400 mt-1">Not on GL</p>
+  </div>
+</div>
+
+<% if @audit.gl_vehicles.count > 0 %>
+  <div class="mb-8">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-sm text-neutral-400">Progress</span>
+      <span class="text-sm font-semibold"><%= @audit.audited_count %> / <%= @audit.gl_vehicles.count %></span>
+    </div>
+    <div class="bg-neutral-900 rounded-full h-3 overflow-hidden">
+      <div class="bg-emerald-500 h-full transition-all" style="width: <%= @audit.progress_percentage %>%"></div>
+    </div>
+  </div>
+<% end %>
+
+<div class="flex flex-wrap gap-3">
+  <% if @audit.in_progress? && @audit.audit_vehicles.any? %>
+    <%= link_to "Start Walking", walk_audit_path(@audit), class: "bg-emerald-600 text-white px-6 py-3 rounded font-semibold hover:bg-emerald-500 min-h-[48px] flex items-center" %>
+  <% end %>
+  <%= link_to "View Report", report_audit_path(@audit), class: "border border-neutral-600 px-6 py-3 rounded font-semibold hover:border-neutral-400 min-h-[48px] flex items-center" %>
+  <% if @audit.in_progress? %>
+    <%= link_to "Complete Audit", complete_audit_path(@audit), data: { turbo_method: :patch, turbo_confirm: "Mark this audit as complete?" }, class: "border border-amber-600 text-amber-400 px-6 py-3 rounded font-semibold hover:border-amber-400 min-h-[48px] flex items-center" %>
+  <% end %>
+</div>

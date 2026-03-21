@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  nav {
+    display: none !important;
+  }
+}

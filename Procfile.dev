@@ -1,0 +1,2 @@
+web: bin/rails server
+css: tailwindcss -i app/assets/tailwind/application.css -o app/assets/builds/application.css --watch=always
